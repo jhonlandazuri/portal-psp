@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal PSP – Proceso de Software Personal | John Landazuri</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@600;700&display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ======= HEADER ======= -->
+<header class="header" id="top">
+    <div class="header-inner">
+        <div class="brand">
+            <div class="brand-badge">PSP</div>
+            <div class="brand-info">
+                <span class="brand-title">Portal PSP</span>
+                <span class="brand-sub">Proceso de Software Personal · John Landazuri</span>
+            </div>
+        </div>
+        <nav class="nav" id="mainNav">
+            <a href="#" class="nav-link active" data-target="dashboard">Dashboard</a>
+            <a href="#" class="nav-link" data-target="tiempos">Tiempos</a>
+            <a href="#" class="nav-link" data-target="defectos">Defectos</a>
+            <a href="#" class="nav-link" data-target="tamanos">Tamaños</a>
+            <a href="#" class="nav-link" data-target="plan">Plan 8 Semanas</a>
+        </nav>
+        <button class="hamburger" id="hamburger" aria-label="Menú">&#9776;</button>
+    </div>
+</header>
+
+<!-- ======= MAIN ======= -->
+<main class="main">
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="section active" id="dashboard">
+        <div class="section-hdr">
+            <h2>Dashboard – Resumen del Proyecto</h2>
+            <p>Portal Web PSP · Sistema de Seguimiento de Proceso de Software Personal</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card" style="--accent:#1565C0">
+                <div class="stat-icon">⏱</div>
+                <div>
+                    <p class="stat-val" id="statTiempo">247 min</p>
+                    <p class="stat-lbl">Tiempo total registrado</p>
+                    <small>Fase: Análisis</small>
+                </div>
+            </div>
+            <div class="stat-card" style="--accent:#C62828">
+                <div class="stat-icon">🐛</div>
+                <div>
+                    <p class="stat-val" id="statDefectos">6</p>
+                    <p class="stat-lbl">Defectos encontrados</p>
+                    <small>3 resueltos</small>
+                </div>
+            </div>
+            <div class="stat-card" style="--accent:#2E7D32">
+                <div class="stat-icon">📏</div>
+                <div>
+                    <p class="stat-val" id="statLoc">312 LOC</p>
+                    <p class="stat-lbl">Líneas de código</p>
+                    <small>HTML + CSS + JS</small>
+                </div>
+            </div>
+            <div class="stat-card" style="--accent:#E65100">
+                <div class="stat-icon">📅</div>
+                <div>
+                    <p class="stat-val">Semana 3</p>
+                    <p class="stat-lbl">Progreso del proyecto</p>
+                    <small>5 semanas restantes</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="charts-row">
+            <div class="chart-card">
+                <h3>Tiempo por Fase (min)</h3>
+                <canvas id="chartTiempos"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Distribución de Defectos</h3>
+                <canvas id="chartDefectos"></canvas>
+            </div>
+        </div>
+        <div class="charts-row">
+            <div class="chart-card">
+                <h3>Tiempo Planteado vs Real (min)</h3>
+                <canvas id="chartComparacion"></canvas>
+            </div>
+            <div class="chart-card">
+                <h3>Tamaño del Software (LOC)</h3>
+                <canvas id="chartTamano"></canvas>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3>Información del Proyecto</h3>
+            <ul class="info-list">
+                <li><strong>Proyecto:</strong> Portal Web PSP – Sistema de Seguimiento de Proceso de Software Personal</li>
+                <li><strong>Estudiante:</strong> John Landazuri</li>
+                <li><strong>Correo:</strong> jhonlandazuri950927@gmail.com</li>
+                <li><strong>Módulo:</strong> Proceso de Software Personal (PSP) – Grupo B03</li>
+                <li><strong>Institución:</strong> Politécnico Grancolombiano</li>
+                <li><strong>Inicio del proyecto:</strong> 26 de mayo de 2026</li>
+                <li><strong>Entrega final:</strong> 14 de julio de 2026</li>
+                <li><strong>Tecnologías:</strong> HTML5, CSS3, JavaScript (Vanilla), Chart.js</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===== TIEMPOS ===== -->
+    <section class="section" id="tiempos">
+        <div class="section-hdr">
+            <h2>Registro de Tiempos</h2>
+            <p>Base de datos de tiempos por fase – Estándar PSP</p>
+        </div>
+
+        <div class="form-card">
+            <h3>Agregar Registro de Tiempo</h3>
+            <form id="formTiempo" novalidate>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="tFase">Fase *</label>
+                        <select id="tFase" required>
+                            <option value="">Seleccione una fase</option>
+                            <option>ANÁLISIS</option>
+                            <option>DISEÑO</option>
+                            <option>CONSTRUCCIÓN</option>
+                            <option>PRUEBAS</option>
+                            <option>DOCUMENTACIÓN</option>
+                        </select>
+                        <span class="err" id="errTFase"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="tActividad">Descripción de la Actividad *</label>
+                        <input type="text" id="tActividad" placeholder="Ej: Búsqueda de páginas similares" required minlength="5">
+                        <span class="err" id="errTActividad"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="tPlanteado">Tiempo Planteado (min) *</label>
+                        <input type="number" id="tPlanteado" min="1" max="999" required>
+                        <span class="err" id="errTPlanteado"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="tReal">Tiempo Real (min) *</label>
+                        <input type="number" id="tReal" min="1" max="999" required>
+                        <span class="err" id="errTReal"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="tInterrupcion">Tiempo Interrupción (min)</label>
+                        <input type="number" id="tInterrupcion" min="0" max="999" value="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="tDescInterrupcion">Descripción de la Interrupción</label>
+                        <input type="text" id="tDescInterrupcion" placeholder="Ej: Comer, revisar redes sociales…">
+                    </div>
+                </div>
+                <div class="btn-row">
+                    <button type="submit" class="btn btn-primary">Agregar Registro</button>
+                    <button type="reset" class="btn btn-secondary">Limpiar</button>
+                </div>
+                <div class="form-msg" id="msgTiempo"></div>
+            </form>
+        </div>
+
+        <div class="table-card">
+            <h3>Base de Datos de Tiempos</h3>
+            <div class="tbl-wrap">
+                <table class="data-tbl" id="tblTiempos">
+                    <thead>
+                        <tr>
+                            <th>Fase</th>
+                            <th>Descripción de la Actividad</th>
+                            <th>T. Planteado (m)</th>
+                            <th>T. Real (m)</th>
+                            <th>T. Interrupción (m)</th>
+                            <th>Desc. Interrupción</th>
+                            <th>Desfase (+/-)</th>
+                            <th>Acumulado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyTiempos"></tbody>
+                    <tfoot>
+                        <tr class="tbl-total">
+                            <td colspan="2"><strong>TOTALES</strong></td>
+                            <td id="totPlanteado">0</td>
+                            <td id="totReal">0</td>
+                            <td id="totInterrupcion">0</td>
+                            <td></td>
+                            <td id="totDesfase">0</td>
+                            <td id="totAcumulado">0</td>
+                            <td></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DEFECTOS ===== -->
+    <section class="section" id="defectos">
+        <div class="section-hdr">
+            <h2>Calidad y Pruebas – Registro de Defectos</h2>
+            <p>Clasificación y registro de defectos siguiendo el estándar PSP</p>
+        </div>
+
+        <div class="table-card">
+            <h3>11.1 Clasificación de Defectos PSP</h3>
+            <div class="tbl-wrap">
+                <table class="data-tbl">
+                    <thead>
+                        <tr>
+                            <th>N° Referencia</th>
+                            <th>Nombre del Tipo</th>
+                            <th>Descripción</th>
+                            <th>Fase</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>010</td><td>Documentación</td><td>Comentarios, mensajes</td><td>Todas</td></tr>
+                        <tr><td>020</td><td>Sintaxis</td><td>Ortografía, puntuación, erratas, formato de las instrucciones</td><td>Construcción</td></tr>
+                        <tr><td>030</td><td>Construir/Paquetes</td><td>Gestión del cambio, librerías, control de versión</td><td>Construcción</td></tr>
+                        <tr><td>040</td><td>Asignación</td><td>Declaración, nombres duplicados, ámbito, límites</td><td>Construcción</td></tr>
+                        <tr><td>050</td><td>Interfaz</td><td>Llamadas a procedimientos y referencias, E/S, formatos de usuario</td><td>Construcción/Pruebas</td></tr>
+                        <tr><td>060</td><td>Chequeo</td><td>Mensajes de error, chequeos inadecuados</td><td>Construcción/Pruebas</td></tr>
+                        <tr><td>070</td><td>Datos</td><td>Estructura, contenido</td><td>Diseño</td></tr>
+                        <tr><td>080</td><td>Funciones</td><td>Lógica, punteros, bucles, recursión, computación, defectos de la función</td><td>Construcción</td></tr>
+                        <tr><td>090</td><td>Sistema</td><td>Configuración, temporización, memoria</td><td>Despliegue</td></tr>
+                        <tr><td>100</td><td>Entorno</td><td>Diseño, compilación, pruebas y otros problemas que soporta el sistema</td><td>Despliegue</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="two-col">
+            <div class="form-card">
+                <h3>11.2 Registrar Nuevo Defecto</h3>
+                <form id="formDefecto" novalidate>
+                    <div class="form-group">
+                        <label for="dRef">N° Referencia (Tipo) *</label>
+                        <select id="dRef" required>
+                            <option value="">Seleccione tipo</option>
+                            <option value="010|Documentación">010 – Documentación</option>
+                            <option value="020|Sintaxis">020 – Sintaxis</option>
+                            <option value="030|Construir/Paquetes">030 – Construir/Paquetes</option>
+                            <option value="040|Asignación">040 – Asignación</option>
+                            <option value="050|Interfaz">050 – Interfaz</option>
+                            <option value="060|Chequeo">060 – Chequeo</option>
+                            <option value="070|Datos">070 – Datos</option>
+                            <option value="080|Funciones">080 – Funciones</option>
+                            <option value="090|Sistema">090 – Sistema</option>
+                            <option value="100|Entorno">100 – Entorno</option>
+                        </select>
+                        <span class="err" id="errDRef"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="dDesc">Descripción del Defecto *</label>
+                        <textarea id="dDesc" rows="3" placeholder="Describa el defecto encontrado…" required minlength="10"></textarea>
+                        <span class="err" id="errDDesc"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="dArchivo">Archivo y Línea de Código</label>
+                        <input type="text" id="dArchivo" placeholder="Ej: index.html, Línea: 45">
+                    </div>
+                    <div class="form-group">
+                        <label for="dFase">Fase de Aparición *</label>
+                        <select id="dFase" required>
+                            <option value="">Seleccione fase</option>
+                            <option>Diseño</option>
+                            <option>Construcción</option>
+                            <option>Pruebas</option>
+                            <option>Despliegue</option>
+                        </select>
+                        <span class="err" id="errDFase"></span>
+                    </div>
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-primary">Registrar Defecto</button>
+                        <button type="reset" class="btn btn-secondary">Limpiar</button>
+                    </div>
+                    <div class="form-msg" id="msgDefecto"></div>
+                </form>
+            </div>
+
+            <div class="table-card">
+                <h3>Consolidado de Defectos</h3>
+                <div class="tbl-wrap">
+                    <table class="data-tbl" id="tblConsolidado">
+                        <thead>
+                            <tr>
+                                <th>Tipo Defecto</th>
+                                <th>Construcción</th>
+                                <th>Diseño</th>
+                                <th>Total</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bodyConsolidado"></tbody>
+                        <tfoot>
+                            <tr class="tbl-total">
+                                <td><strong>Total general</strong></td>
+                                <td id="consConstruccion">0</td>
+                                <td id="consDiseño">0</td>
+                                <td id="consTotal">0</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <h3>Registro de Defectos</h3>
+            <div class="tbl-wrap">
+                <table class="data-tbl" id="tblDefectos">
+                    <thead>
+                        <tr>
+                            <th>N° Ref.</th>
+                            <th>Nombre del Tipo</th>
+                            <th>Descripción</th>
+                            <th>Archivo / Línea</th>
+                            <th>Fase</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bodyDefectos"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TAMAÑOS ===== -->
+    <section class="section" id="tamanos">
+        <div class="section-hdr">
+            <h2>Tamaños del Software</h2>
+            <p>Métricas de tamaño del código fuente – Portal PSP</p>
+        </div>
+
+        <div class="table-card">
+            <h3>Formato de Registro de Tamaño de Software</h3>
+            <div class="tbl-wrap">
+                <table class="data-tbl">
+                    <thead>
+                        <tr>
+                            <th>Elemento</th>
+                            <th>Elemento 2</th>
+                            <th>Núm. de Líneas</th>
+                            <th>Característica</th>
+                            <th>Código (muestra)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Meta Charset</td><td>Meta Charset</td><td>3</td><td>HTML</td><td><code>&lt;meta charset="UTF-8"&gt;</code></td></tr>
+                        <tr><td>Enlace fuente externa</td><td>Google Fonts</td><td>1</td><td>HTML</td><td><code>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</code></td></tr>
+                        <tr><td>Enlace a estilos CSS</td><td>Hoja de estilos</td><td>1</td><td>HTML</td><td><code>&lt;link rel="stylesheet" href="styles.css"&gt;</code></td></tr>
+                        <tr><td>Script externo</td><td>Chart.js CDN</td><td>1</td><td>HTML, JS</td><td><code>&lt;script src="https://cdn.jsdelivr.net/npm/chart.js"&gt;&lt;/script&gt;</code></td></tr>
+                        <tr><td>Header</td><td>Encabezado principal</td><td>18</td><td>HTML</td><td><code>&lt;header class="header"&gt;…&lt;/header&gt;</code></td></tr>
+                        <tr><td>Navegación</td><td>Menú principal responsive</td><td>10</td><td>HTML</td><td><code>&lt;nav class="nav"&gt;…&lt;/nav&gt;</code></td></tr>
+                        <tr><td>Dashboard Stats</td><td>Tarjetas estadísticas (4)</td><td>44</td><td>HTML</td><td><code>&lt;div class="stats-grid"&gt;…&lt;/div&gt;</code></td></tr>
+                        <tr><td>Canvas Charts</td><td>Gráficos Chart.js (4)</td><td>12</td><td>HTML</td><td><code>&lt;canvas id="chartTiempos"&gt;&lt;/canvas&gt;</code></td></tr>
+                        <tr><td>Form Tiempos</td><td>Formulario registro tiempo</td><td>60</td><td>HTML</td><td><code>&lt;form id="formTiempo"&gt;…&lt;/form&gt;</code></td></tr>
+                        <tr><td>Form Defectos</td><td>Formulario registro defecto</td><td>55</td><td>HTML</td><td><code>&lt;form id="formDefecto"&gt;…&lt;/form&gt;</code></td></tr>
+                        <tr><td>Tables HTML</td><td>Tablas de datos (5)</td><td>90</td><td>HTML</td><td><code>&lt;table class="data-tbl"&gt;…&lt;/table&gt;</code></td></tr>
+                        <tr><td>Variables CSS</td><td>Custom properties (:root)</td><td>22</td><td>CSS</td><td><code>:root { --color-primary: #1565C0; }</code></td></tr>
+                        <tr><td>Layout CSS</td><td>Grid y Flexbox</td><td>65</td><td>CSS</td><td><code>.stats-grid { display: grid; }</code></td></tr>
+                        <tr><td>Components CSS</td><td>Cards, botones, forms</td><td>120</td><td>CSS</td><td><code>.btn-primary { background: var(--primary); }</code></td></tr>
+                        <tr><td>Media Queries</td><td>Diseño responsivo</td><td>55</td><td>CSS</td><td><code>@media (max-width: 768px) { … }</code></td></tr>
+                        <tr><td>Chart Init JS</td><td>Inicialización Chart.js (4)</td><td>85</td><td>JS</td><td><code>new Chart(ctx, { type: 'bar', … })</code></td></tr>
+                        <tr><td>Nav JS</td><td>Navegación por secciones</td><td>25</td><td>JS</td><td><code>function showSection(id) { … }</code></td></tr>
+                        <tr><td>CRUD Tiempos JS</td><td>Agregar/eliminar tiempos</td><td>60</td><td>JS</td><td><code>function addTiempo(e) { … }</code></td></tr>
+                        <tr><td>CRUD Defectos JS</td><td>Agregar/eliminar defectos</td><td>55</td><td>JS</td><td><code>function addDefecto(e) { … }</code></td></tr>
+                        <tr><td>Gantt JS</td><td>Generación tabla Gantt</td><td>40</td><td>JS</td><td><code>function renderGantt() { … }</code></td></tr>
+                        <tr><td>Validations JS</td><td>Validaciones formularios</td><td>35</td><td>JS</td><td><code>function validate(form) { … }</code></td></tr>
+                        <tr class="tbl-total">
+                            <td colspan="2"><strong>TOTAL</strong></td>
+                            <td><strong>857</strong></td>
+                            <td><strong>HTML+CSS+JS</strong></td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3>Características del Software</h3>
+            <p>Nuestro desarrollo web se caracteriza por ser una solución integral para el seguimiento del Proceso de Software Personal (PSP), diseñada con énfasis en la usabilidad y accesibilidad.</p>
+            <ul class="feature-list">
+                <li>
+                    <span class="feat-check">&#10003;</span>
+                    <div><strong>Usabilidad:</strong> Interfaz intuitiva y responsiva que facilita a los desarrolladores el registro de tiempos, defectos y métricas de código. Navegación clara con cinco secciones diferenciadas, formularios con validación en tiempo real, retroalimentación inmediata al usuario y gráficos interactivos para visualización de datos.</div>
+                </li>
+                <li>
+                    <span class="feat-check">&#10003;</span>
+                    <div><strong>Disponibilidad:</strong> Sistema web de acceso universal desde cualquier dispositivo (escritorio, tablet, móvil) gracias al diseño responsive implementado con CSS3 Grid, Flexbox y Media Queries. No requiere instalación ni servidor; funciona localmente en el navegador.</div>
+                </li>
+                <li>
+                    <span class="feat-check">&#10003;</span>
+                    <div><strong>Calidad:</strong> Código HTML5 semántico, CSS3 con arquitectura de variables, y JavaScript sin dependencias de servidor. Defectos registrados siguiendo el estándar PSP (clasificación 010–100), validaciones de entrada en todos los formularios, y estructura modular para facilitar el mantenimiento.</div>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ===== PLAN ===== -->
+    <section class="section" id="plan">
+        <div class="section-hdr">
+            <h2>Proyecto a 8 Semanas</h2>
+            <p>Planificación y cronograma de actividades – Metodología PSP</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Descripción del Plan</h3>
+            <p>El proyecto <em>Portal PSP</em> se ejecuta en <strong>8 semanas</strong> iniciando el <strong>26 de mayo de 2026</strong> y finalizando el <strong>14 de julio de 2026</strong>. Cada semana contempla actividades específicas por fase (Planificación → Análisis → Diseño → Construcción → Pruebas → Corrección → Documentación), con registro continuo de tiempos y defectos bajo la metodología PSP. El único recurso asignado es <strong>John Landazuri</strong>.</p>
+        </div>
+
+        <div class="table-card">
+            <h3>Diagrama de Gantt – 8 Semanas</h3>
+            <div class="tbl-wrap">
+                <table class="gantt-tbl" id="ganttTbl">
+                    <thead>
+                        <tr>
+                            <th class="gantt-task">Actividad</th>
+                            <th class="gantt-assign">Asign.</th>
+                            <th class="gantt-prog">Prog.%</th>
+                            <th>S1<br><small>26/05</small></th>
+                            <th>S2<br><small>02/06</small></th>
+                            <th>S3<br><small>09/06</small></th>
+                            <th>S4<br><small>16/06</small></th>
+                            <th>S5<br><small>23/06</small></th>
+                            <th>S6<br><small>30/06</small></th>
+                            <th>S7<br><small>07/07</small></th>
+                            <th>S8<br><small>14/07</small></th>
+                        </tr>
+                    </thead>
+                    <tbody id="ganttBody"></tbody>
+                </table>
+            </div>
+            <div class="gantt-legend">
+                <span class="leg-item"><span class="leg-box" style="background:#1565C0"></span>Planificación</span>
+                <span class="leg-item"><span class="leg-box" style="background:#2E7D32"></span>Análisis</span>
+                <span class="leg-item"><span class="leg-box" style="background:#E65100"></span>Diseño</span>
+                <span class="leg-item"><span class="leg-box" style="background:#6A1B9A"></span>Construcción</span>
+                <span class="leg-item"><span class="leg-box" style="background:#C62828"></span>Pruebas</span>
+                <span class="leg-item"><span class="leg-box" style="background:#00838F"></span>Corrección</span>
+                <span class="leg-item"><span class="leg-box" style="background:#558B2F"></span>Documentación</span>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <h3>Detalle de Actividades por Semana</h3>
+            <div class="tbl-wrap">
+                <table class="data-tbl">
+                    <thead>
+                        <tr>
+                            <th>Semana</th>
+                            <th>Fase</th>
+                            <th>Actividades Principales</th>
+                            <th>Entregable</th>
+                            <th>T. Est. (h)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>S1</strong><br><small>26/05–01/06</small></td>
+                            <td>Planificación</td>
+                            <td><ul><li>Inicio del proyecto y clarificación de objetivos</li><li>Selección de tecnologías (HTML, CSS, JS)</li><li>Creación del equipo de trabajo</li><li>Elaboración del plan de 8 semanas</li></ul></td>
+                            <td>Plan de proyecto</td>
+                            <td>8</td>
+                        </tr>
+                        <tr>
+                            <td><strong>S2</strong><br><small>02/06–08/06</small></td>
+                            <td>Análisis</td>
+                            <td><ul><li>Investigación de portales similares</li><li>Levantamiento de requisitos</li><li>Validación con formatos PSP</li><li>Estimación del esfuerzo total</li></ul></td>
+                            <td>Documento de análisis</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td><strong>S3</strong><br><small>09/06–15/06</small></td>
+                            <td>Diseño</td>
+                            <td><ul><li>Diseño de mockups de interfaz</li><li>Definición de estructura HTML</li><li>Plan de estilos CSS y colores</li><li>Especificación de componentes JS</li></ul></td>
+                            <td><strong>Entrega Previa 1 (Sem. 3)</strong></td>
+                            <td>12</td>
+                        </tr>
+                        <tr>
+                            <td><strong>S4</strong><br><small>16/06–22/06</small></td>
+                            <td>Construcción 1</td>
+                            <td><ul><li>Desarrollo de estructura HTML5</li><li>Implementación de estilos CSS base</li><li>Diseño responsivo con Media Queries</li><li>Integración de Chart.js</li></ul></td>
+                            <td>Prototipo HTML/CSS</td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td><strong>S5</strong><br><small>23/06–29/06</small></td>
+                            <td>Construcción 2</td>
+                            <td><ul><li>Implementación JavaScript (forms, CRUD)</li><li>Validaciones de formularios</li><li>Gráficos interactivos y Gantt</li><li>Registro de defectos inicial</li></ul></td>
+                            <td><strong>Entrega Previa 2 (Sem. 5)</strong></td>
+                            <td>18</td>
+                        </tr>
+                        <tr>
+                            <td><strong>S6</strong><br><small>30/06–06/07</small></td>
+                            <td>Pruebas</td>
+                            <td><ul><li>Pruebas en múltiples navegadores</li><li>Verificación del diseño responsivo</li><li>Registro de defectos (PSP)</li><li>Documentación de casos de prueba</li></ul></td>
+                            <td>Reporte de defectos</td>
+                            <td>12</td>
+                        </tr>
+                        <tr>
+                            <td><strong>S7</strong><br><small>07/07–13/07</small></td>
+                            <td>Corrección</td>
+                            <td><ul><li>Resolución de defectos encontrados</li><li>Optimización del código</li><li>Revisión final del documento PSP</li><li>Preparación de entrega final</li></ul></td>
+                            <td><strong>Entrega Final (Sem. 7)</strong></td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td><strong>S8</strong><br><small>14/07–20/07</small></td>
+                            <td>Documentación</td>
+                            <td><ul><li>Conclusiones y trabajo futuro</li><li>Consolidación de métricas PSP</li><li>Empaquetado del proyecto (ZIP)</li><li>Cierre del proyecto</li></ul></td>
+                            <td>Proyecto final empaquetado</td>
+                            <td>8</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ======= FOOTER ======= -->
+<footer class="footer">
+    <div class="footer-inner">
+        <p>&copy; 2026 <strong>John Landazuri</strong> &middot; Proceso de Software Personal (PSP) &middot; Grupo B03</p>
+        <p>Politécnico Grancolombiano &middot; Facultad de Ingeniería, Diseño e Innovación</p>
+    </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
